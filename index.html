@@ -71,7 +71,7 @@
 <body>
 <header>
   <h1>Subskrypcje w aplikacji SFD – do akceptacji</h1>
-  <p>Tak wyglądają subskrypcje produktów w wersji 3.1.0 aplikacji. Wszystko jest nagrane na testowym sklepie. Na produkcji subskrypcje pokażą się same, gdy sklep je włączy (plan: styczeń). Do tego czasu klienci ich nie widzą. Na początku jest lista rzeczy do decyzji, niżej nagrania, ekrany i teksty.</p>
+  <p>Tak wyglądają subskrypcje produktów w wersji 3.1.0 aplikacji. Wszystko jest nagrane na testowym sklepie. Na produkcji subskrypcje pokażą się same, gdy sklep je włączy (plan: styczeń). Do tego czasu klienci ich nie widzą. Na końcu jest lista rzeczy do decyzji.</p>
 </header>
 <div class="topbar"><div class="in">
   <span class="stat">Komentarze: <b id="nCom">0</b> · Decyzje: <b id="nDec">0/7</b></span>
@@ -85,55 +85,13 @@
   <b>Jak komentować</b>
   <ol>
     <li>Pod każdym nagraniem, ekranem, pytaniem i tekstem jest przycisk <b>„Dodaj komentarz”</b>. Wpisz uwagę, zapisuje się sama.</li>
-    <li>W sekcji <b>Do decyzji</b> zaznacz przy każdym punkcie <b>Akceptuję</b> albo <b>Do zmiany</b> (przy „Do zmiany” dopisz, co zmienić).</li>
+    <li>W sekcji <b>Do decyzji</b> na dole strony zaznacz przy każdym punkcie <b>Akceptuję</b> albo <b>Do zmiany</b> (przy „Do zmiany” dopisz, co zmienić).</li>
     <li>Na końcu kliknij <b>„Skopiuj komentarze”</b> u góry i wklej je Kubie na Slacku (albo <b>„Pobierz plik”</b> i wyślij plik).</li>
   </ol>
   Komentarze zapisują się tylko w tej przeglądarce, na tym komputerze. Możesz zamknąć stronę i wrócić później.
   <div style="margin-top:12px"><b>Ogólne uwagi</b></div>
   <textarea class="cm" data-cid="ogolne" data-label="Ogólne uwagi" placeholder="Ogólne wrażenia, rzeczy których brakuje…"></textarea>
 </div>
-
-<section>
-  <h2>Do decyzji</h2>
-  <p class="lead">Te rzeczy muszą być ustalone przed włączeniem subskrypcji na produkcji. Przy każdym zaznacz „Akceptuję” albo „Do zmiany”.</p>
-  <ol class="decisions">
-    <li class="decision">
-      <h3>Próg darmowej dostawy: 179 zł czy 199 zł?</h3>
-      <p>Karta produktu obiecuje „Darmowa dostawa od 179,00 zł” (tę kwotę podaje sklep dla subskrypcji). Koszyk pokazuje zwykły próg sklepu 199 zł („Do darmowej dostawy brakuje 172,10 zł”). Za pierwsze zamówienie pobrano 17,89 zł za dostawę.</p>
-      <p class="ask">Który próg obowiązuje subskrypcje i czy dotyczy też pierwszego zamówienia? Kwotę na produkcji ustawia sklep.</p>
-    </li>
-    <li class="decision">
-      <h3>Korzyści na karcie produktu</h3>
-      <p>„Darmowa dostawa od 179,00 zł” · „10% taniej przy każdej dostawie” · „Dowolnie zarządzaj subskrypcją”. Etykieta na kafelku: „Subskrypcja −10%”.</p>
-      <p class="ask">Czy te trzy obietnice zostają w tej formie?</p>
-    </li>
-    <li class="decision">
-      <h3>Regulamin Subskrypcji</h3>
-      <p>Link „Regulaminem Subskrypcji” w zgodach otwiera dziś ogólny regulamin sklepu (testowy sklep podaje taki adres). Osobnego regulaminu subskrypcji jeszcze nie ma.</p>
-      <p class="ask">Kto przygotowuje regulamin i pod jakim adresem będzie? Bez niego nie powinniśmy startować.</p>
-    </li>
-    <li class="decision">
-      <h3>Treść zgód przy zamówieniu</h3>
-      <p>Dwie obowiązkowe zgody (treść w tabeli niżej) i przycisk „Zamów i zapłać – z obowiązkiem zapłaty i uruchamiam subskrypcję”.</p>
-      <p class="ask">Czy treść jest zaakceptowana prawnie?</p>
-    </li>
-    <li class="decision">
-      <h3>Zmiana karty płatniczej</h3>
-      <p>Na start klient nie zmieni karty w aplikacji (sklep jeszcze tego nie udostępnia). Gdy obciążenie się nie uda, klient widzi „Problem z płatnością” i może ponowić płatność.</p>
-      <p class="ask">Startujemy bez zmiany karty, czy czekamy na nią?</p>
-    </li>
-    <li class="decision">
-      <h3>Liczba produktów w nagłówku</h3>
-      <p>Nagłówek subskrypcji liczy sztuki („3 produkty”), a sekcja „Produkty” liczy pozycje (2). Przykład: 2 × kreatyna + 1 × kolagen.</p>
-      <p class="ask">Zostawiamy sztuki, czy liczymy pozycje (albo piszemy „3 szt.”)?</p>
-    </li>
-    <li class="decision">
-      <h3>Zasady, które ustawia sklep</h3>
-      <p>Częstotliwości: co 30, 60 lub 90 dni (w aplikacji „co miesiąc / co 2 / co 3 miesiące”). Do 10 sztuk produktu. Płatność wyłącznie kartą, bez kart podarunkowych. Pominięcia dostawy nie da się cofnąć.</p>
-      <p class="ask">Czy to się zgadza z planem?</p>
-    </li>
-  </ol>
-</section>
 
 <section>
   <h2>Nagrania</h2>
@@ -219,6 +177,47 @@
   </table>
 </section>
 
+<section>
+  <h2>Do decyzji</h2>
+  <p class="lead">Te rzeczy muszą być ustalone przed włączeniem subskrypcji na produkcji. Przy każdym zaznacz „Akceptuję” albo „Do zmiany”.</p>
+  <ol class="decisions">
+    <li class="decision">
+      <h3>Próg darmowej dostawy: 179 zł czy 199 zł?</h3>
+      <p>Karta produktu obiecuje „Darmowa dostawa od 179,00 zł” (tę kwotę podaje sklep dla subskrypcji). Koszyk pokazuje zwykły próg sklepu 199 zł („Do darmowej dostawy brakuje 172,10 zł”). Za pierwsze zamówienie pobrano 17,89 zł za dostawę.</p>
+      <p class="ask">Który próg obowiązuje subskrypcje i czy dotyczy też pierwszego zamówienia? Kwotę na produkcji ustawia sklep.</p>
+    </li>
+    <li class="decision">
+      <h3>Korzyści na karcie produktu</h3>
+      <p>„Darmowa dostawa od 179,00 zł” · „10% taniej przy każdej dostawie” · „Dowolnie zarządzaj subskrypcją”. Etykieta na kafelku: „Subskrypcja −10%”.</p>
+      <p class="ask">Czy te trzy obietnice zostają w tej formie?</p>
+    </li>
+    <li class="decision">
+      <h3>Regulamin Subskrypcji</h3>
+      <p>Link „Regulaminem Subskrypcji” w zgodach otwiera dziś ogólny regulamin sklepu (testowy sklep podaje taki adres). Osobnego regulaminu subskrypcji jeszcze nie ma.</p>
+      <p class="ask">Kto przygotowuje regulamin i pod jakim adresem będzie? Bez niego nie powinniśmy startować.</p>
+    </li>
+    <li class="decision">
+      <h3>Treść zgód przy zamówieniu</h3>
+      <p>Dwie obowiązkowe zgody (treść w tabeli niżej) i przycisk „Zamów i zapłać – z obowiązkiem zapłaty i uruchamiam subskrypcję”.</p>
+      <p class="ask">Czy treść jest zaakceptowana prawnie?</p>
+    </li>
+    <li class="decision">
+      <h3>Zmiana karty płatniczej</h3>
+      <p>Na start klient nie zmieni karty w aplikacji (sklep jeszcze tego nie udostępnia). Gdy obciążenie się nie uda, klient widzi „Problem z płatnością” i może ponowić płatność.</p>
+      <p class="ask">Startujemy bez zmiany karty, czy czekamy na nią?</p>
+    </li>
+    <li class="decision">
+      <h3>Liczba produktów w nagłówku</h3>
+      <p>Nagłówek subskrypcji liczy sztuki („3 produkty”), a sekcja „Produkty” liczy pozycje (2). Przykład: 2 × kreatyna + 1 × kolagen.</p>
+      <p class="ask">Zostawiamy sztuki, czy liczymy pozycje (albo piszemy „3 szt.”)?</p>
+    </li>
+    <li class="decision">
+      <h3>Zasady, które ustawia sklep</h3>
+      <p>Częstotliwości: co 30, 60 lub 90 dni (w aplikacji „co miesiąc / co 2 / co 3 miesiące”). Do 10 sztuk produktu. Płatność wyłącznie kartą, bez kart podarunkowych. Pominięcia dostawy nie da się cofnąć.</p>
+      <p class="ask">Czy to się zgadza z planem?</p>
+    </li>
+  </ol>
+</section>
 </main>
 <footer>Testowy sklep, iPhone, 14.12.2026. Ekrany oznaczone „z 11.12” pochodzą z wcześniejszej sesji; „stan symulowany” to stany trudne do wywołania na testowym sklepie. Na ekranach „Anulowana” i „Wstrzymana” oraz w nagraniu 2 ramka z informacją ma jeszcze lekko różowe tło. W aplikacji jest już poprawione na szare.</footer>
 <div id="lightbox"><img alt=""></div>
