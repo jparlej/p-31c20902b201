@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subskrypcje w aplikacji SFD – do akceptacji</title>
+<style>
+  :root { --blue:#0d6efd; --ink:#1b1f24; --muted:#5f6b7a; --line:#e3e7ee; --bg:#f5f7fa; --warn:#fff6dd; --warnline:#f0d98a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--blue); color:#fff; padding:40px 24px 32px; }
+  header h1 { margin:0 0 8px; font-size:30px; }
+  header p { margin:0; max-width:820px; opacity:.92; }
+  main { max-width:1180px; margin:0 auto; padding:24px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:24px; }
+  h2 { margin:0 0 6px; font-size:22px; }
+  h2 + p.lead { margin-top:0; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:18px; }
+  figure { margin:0; }
+  figure img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; background:#fff; cursor:zoom-in; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:6px; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  .videos { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
+  video { width:100%; border-radius:12px; border:1px solid var(--line); background:#000; }
+  .tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; background:#eef2f7; color:var(--muted); margin-left:6px; vertical-align:middle; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td:first-child { width:30%; color:var(--muted); }
+  td q { quotes:"„" "”"; }
+  .decision { border:1px solid var(--warnline); background:var(--warn); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .decision h3 { margin:0 0 4px; font-size:16px; }
+  .decision p { margin:4px 0; font-size:14px; }
+  .decision .ask { font-weight:600; }
+  ol.decisions { list-style:none; padding:0; margin:0; counter-reset:d; }
+  ol.decisions > li { counter-increment:d; }
+  ol.decisions > li h3::before { content:counter(d) ". "; }
+  .ok li { margin-bottom:4px; }
+  #lightbox { position:fixed; inset:0; background:rgba(10,14,20,.85); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  #lightbox img { max-height:94vh; max-width:94vw; border-radius:14px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:8px 0 40px; }
+
+  .topbar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.04); }
+  .topbar .in { max-width:1180px; margin:0 auto; padding:10px 24px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:14px; }
+  .topbar .stat { color:var(--muted); margin-right:auto; }
+  .topbar .stat b { color:var(--ink); }
+  .btn { font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600; }
+  .btn:hover { filter:brightness(.96); }
+  .howto { background:#eef4ff; border:1px solid #cfe0ff; border-radius:14px; padding:18px 22px; margin-bottom:24px; font-size:15px; }
+  .howto ol { margin:6px 0 12px; padding-left:20px; }
+  .howto textarea { min-height:80px; }
+  .cbtn { font:inherit; font-size:12px; font-weight:600; color:var(--blue); background:none; border:0; padding:4px 0; cursor:pointer; }
+  .cbtn.has { color:#b25e00; }
+  textarea.cm { display:block; width:100%; min-height:64px; margin-top:6px; font:14px/1.4 inherit; font-family:inherit; padding:8px 10px; border:1px solid #c9d3e0; border-radius:8px; resize:vertical; background:#fffdf5; }
+  textarea.cm:focus { outline:2px solid #9ec5fe; border-color:var(--blue); }
+  .verdict { display:flex; gap:8px; margin:10px 0 2px; flex-wrap:wrap; }
+  .verdict button { font:inherit; font-size:13px; font-weight:600; border:1px solid #d8c98f; background:#fff; border-radius:20px; padding:5px 14px; cursor:pointer; color:var(--ink); }
+  .verdict button.on[data-v="ok"] { background:#1f9d55; border-color:#1f9d55; color:#fff; }
+  .verdict button.on[data-v="change"] { background:#d64545; border-color:#d64545; color:#fff; }
+  td.cc { width:110px; text-align:right; white-space:nowrap; }
+  tr.cmrow td { border-bottom:1px solid var(--line); padding-top:0; }
+  #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1b1f24; color:#fff; padding:10px 18px; border-radius:10px; font-size:14px; display:none; z-index:10; }
+  #exportbox { position:fixed; inset:0; background:rgba(10,14,20,.6); display:none; align-items:center; justify-content:center; z-index:11; }
+  #exportbox .card { background:#fff; border-radius:14px; padding:20px; width:min(760px,94vw); }
+  #exportbox textarea { width:100%; height:50vh; font:13px/1.45 ui-monospace, Menlo, monospace; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  #exportbox .row { display:flex; gap:8px; justify-content:flex-end; margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Subskrypcje w aplikacji SFD – do akceptacji</h1>
+  <p>Tak wyglądają subskrypcje produktów w wersji 3.1.0 aplikacji. Wszystko jest nagrane na testowym sklepie. Na produkcji subskrypcje pokażą się same, gdy sklep je włączy (plan: styczeń). Do tego czasu klienci ich nie widzą. Na początku jest lista rzeczy do decyzji, niżej nagrania, ekrany i teksty.</p>
+</header>
+<div class="topbar"><div class="in">
+  <span class="stat">Komentarze: <b id="nCom">0</b> · Decyzje: <b id="nDec">0/7</b></span>
+  <button class="btn" id="showExport">Podgląd</button>
+  <button class="btn" id="download">Pobierz plik</button>
+  <button class="btn primary" id="copy">Skopiuj komentarze</button>
+</div></div>
+<main>
+
+<div class="howto">
+  <b>Jak komentować</b>
+  <ol>
+    <li>Pod każdym nagraniem, ekranem, pytaniem i tekstem jest przycisk <b>„Dodaj komentarz”</b>. Wpisz uwagę, zapisuje się sama.</li>
+    <li>W sekcji <b>Do decyzji</b> zaznacz przy każdym punkcie <b>Akceptuję</b> albo <b>Do zmiany</b> (przy „Do zmiany” dopisz, co zmienić).</li>
+    <li>Na końcu kliknij <b>„Skopiuj komentarze”</b> u góry i wklej je Kubie na Slacku (albo <b>„Pobierz plik”</b> i wyślij plik).</li>
+  </ol>
+  Komentarze zapisują się tylko w tej przeglądarce, na tym komputerze. Możesz zamknąć stronę i wrócić później.
+  <div style="margin-top:12px"><b>Ogólne uwagi</b></div>
+  <textarea class="cm" data-cid="ogolne" data-label="Ogólne uwagi" placeholder="Ogólne wrażenia, rzeczy których brakuje…"></textarea>
+</div>
+
+<section>
+  <h2>Do decyzji</h2>
+  <p class="lead">Te rzeczy muszą być ustalone przed włączeniem subskrypcji na produkcji. Przy każdym zaznacz „Akceptuję” albo „Do zmiany”.</p>
+  <ol class="decisions">
+    <li class="decision">
+      <h3>Próg darmowej dostawy: 179 zł czy 199 zł?</h3>
+      <p>Karta produktu obiecuje „Darmowa dostawa od 179,00 zł” (tę kwotę podaje sklep dla subskrypcji). Koszyk pokazuje zwykły próg sklepu 199 zł („Do darmowej dostawy brakuje 172,10 zł”). Za pierwsze zamówienie pobrano 17,89 zł za dostawę.</p>
+      <p class="ask">Który próg obowiązuje subskrypcje i czy dotyczy też pierwszego zamówienia? Kwotę na produkcji ustawia sklep.</p>
+    </li>
+    <li class="decision">
+      <h3>Korzyści na karcie produktu</h3>
+      <p>„Darmowa dostawa od 179,00 zł” · „10% taniej przy każdej dostawie” · „Dowolnie zarządzaj subskrypcją”. Etykieta na kafelku: „Subskrypcja −10%”.</p>
+      <p class="ask">Czy te trzy obietnice zostają w tej formie?</p>
+    </li>
+    <li class="decision">
+      <h3>Regulamin Subskrypcji</h3>
+      <p>Link „Regulaminem Subskrypcji” w zgodach otwiera dziś ogólny regulamin sklepu (testowy sklep podaje taki adres). Osobnego regulaminu subskrypcji jeszcze nie ma.</p>
+      <p class="ask">Kto przygotowuje regulamin i pod jakim adresem będzie? Bez niego nie powinniśmy startować.</p>
+    </li>
+    <li class="decision">
+      <h3>Treść zgód przy zamówieniu</h3>
+      <p>Dwie obowiązkowe zgody (treść w tabeli niżej) i przycisk „Zamów i zapłać – z obowiązkiem zapłaty i uruchamiam subskrypcję”.</p>
+      <p class="ask">Czy treść jest zaakceptowana prawnie?</p>
+    </li>
+    <li class="decision">
+      <h3>Zmiana karty płatniczej</h3>
+      <p>Na start klient nie zmieni karty w aplikacji (sklep jeszcze tego nie udostępnia). Gdy obciążenie się nie uda, klient widzi „Problem z płatnością” i może ponowić płatność.</p>
+      <p class="ask">Startujemy bez zmiany karty, czy czekamy na nią?</p>
+    </li>
+    <li class="decision">
+      <h3>Liczba produktów w nagłówku</h3>
+      <p>Nagłówek subskrypcji liczy sztuki („3 produkty”), a sekcja „Produkty” liczy pozycje (2). Przykład: 2 × kreatyna + 1 × kolagen.</p>
+      <p class="ask">Zostawiamy sztuki, czy liczymy pozycje (albo piszemy „3 szt.”)?</p>
+    </li>
+    <li class="decision">
+      <h3>Zasady, które ustawia sklep</h3>
+      <p>Częstotliwości: co 30, 60 lub 90 dni (w aplikacji „co miesiąc / co 2 / co 3 miesiące”). Do 10 sztuk produktu. Płatność wyłącznie kartą, bez kart podarunkowych. Pominięcia dostawy nie da się cofnąć.</p>
+      <p class="ask">Czy to się zgadza z planem?</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Nagrania</h2>
+  <p class="lead">Pełne ścieżki klienta, przyspieszone (pominięte momenty czekania). Testowe konto, testowa karta.</p>
+  <div class="videos">
+    <figure><video src="01-zakup.mp4" controls preload="metadata"></video>
+      <figcaption><b>1. Zakup subskrypcji</b> (1:35): karta produktu → Subskrypcja → częstotliwość → koszyk → zgody (najpierw bez zgód: komunikat) → płatność kartą → nowa subskrypcja w Koncie.</figcaption></figure>
+    <figure><video src="02-zarzadzanie.mp4" controls preload="metadata"></video>
+      <figcaption><b>2. Zarządzanie</b> (0:40): zmiana częstotliwości, pominięcie dostawy, wstrzymanie i wznowienie, zmiana ilości, dodanie drugiego produktu ze strony produktu.</figcaption></figure>
+    <figure><video src="03-dostawa-anulowanie.mp4" controls preload="metadata"></video>
+      <figcaption><b>3. Dostawa i rezygnacja</b> (0:30): zmiana na Paczkomat z mapą, anulowanie z podaniem powodu.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Sklep i karta produktu</h2>
+  <div class="grid">
+    <figure><img src="ekrany/01-kafelek.jpg"><figcaption><b>Kafelek w Sklepie</b> – etykieta „Subskrypcja −10%”</figcaption></figure>
+    <figure><img src="ekrany/02-produkt.jpg"><figcaption><b>Karta produktu</b> – góra strony bez zmian</figcaption></figure>
+    <figure><img src="ekrany/03-produkt-subskrypcja.jpg"><figcaption><b>Rodzaj zakupu</b> – subskrypcja: cena i korzyści</figcaption></figure>
+    <figure><img src="ekrany/04-produkt-dodaj-do.jpg"><figcaption><b>Dodaj do</b> – nowa subskrypcja albo dołożenie do istniejącej</figcaption></figure>
+    <figure><img src="ekrany/05-czestotliwosc.jpg"><figcaption><b>Częstotliwość</b> – co 1, 2 lub 3 miesiące</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Koszyk i zamówienie</h2>
+  <div class="grid">
+    <figure><img src="ekrany/16-koszyk.jpg"><figcaption><b>Koszyk</b> – produkt oznaczony jako subskrypcja</figcaption></figure>
+    <figure><img src="ekrany/19-platnosc-tylko-karta.jpg"><figcaption><b>Płatność</b> – tylko karta (potrzebna do kolejnych obciążeń)</figcaption></figure>
+    <figure><img src="ekrany/17-zgody-blad.jpg"><figcaption><b>Podsumowanie bez zgód</b> – komunikat „Zaznacz obie zgody…”</figcaption></figure>
+    <figure><img src="ekrany/18-zgody-zaznaczone.jpg"><figcaption><b>Zgody zaznaczone</b> – przycisk „Zamów i zapłać z obowiązkiem zapłaty i uruchamiam subskrypcję”</figcaption></figure>
+    <figure><img src="ekrany/23-zamowienie-z-etykieta.jpg"><figcaption><b>Zamówienie z subskrypcji</b> – w historii zamówień widać, z której subskrypcji i która to dostawa <span class="tag">z 11.12</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Konto → Subskrypcje</h2>
+  <div class="grid">
+    <figure><img src="ekrany/06-lista.jpg"><figcaption><b>Lista subskrypcji</b></figcaption></figure>
+    <figure><img src="ekrany/07-szczegoly-gora.jpg"><figcaption><b>Szczegóły</b> – status, częstotliwość, najbliższa płatność, termin zmian</figcaption></figure>
+    <figure><img src="ekrany/08-szczegoly-dol.jpg"><figcaption><b>Produkty i podsumowanie</b></figcaption></figure>
+    <figure><img src="ekrany/09-szczegoly-koniec.jpg"><figcaption><b>Dane odbiorcy, dostawa, płatność, historia</b> (dane zasłonięte)</figcaption></figure>
+    <figure><img src="ekrany/10-menu.jpg"><figcaption><b>Menu „…”</b></figcaption></figure>
+    <figure><img src="ekrany/11-pomin.jpg"><figcaption><b>Pominięcie dostawy</b></figcaption></figure>
+    <figure><img src="ekrany/12-wstrzymaj.jpg"><figcaption><b>Wstrzymanie</b></figcaption></figure>
+    <figure><img src="ekrany/20-wstrzymana.jpg"><figcaption><b>Wstrzymana</b> – przycisk „Wznów dostawy” <span class="tag">z 11.12</span></figcaption></figure>
+    <figure><img src="ekrany/13-anuluj-powody.jpg"><figcaption><b>Rezygnacja</b> – wybór powodu</figcaption></figure>
+    <figure><img src="ekrany/15-anulowana.jpg"><figcaption><b>Anulowana</b> – data i powód</figcaption></figure>
+    <figure><img src="ekrany/14-dostawa.jpg"><figcaption><b>Zmiana dostawy</b></figcaption></figure>
+    <figure><img src="ekrany/21-problem-z-platnoscia.jpg"><figcaption><b>Problem z płatnością</b> – „Ponów płatność” <span class="tag">stan symulowany</span></figcaption></figure>
+    <figure><img src="ekrany/22-oczekuje-na-platnosc.jpg"><figcaption><b>Oczekuje na płatność</b> – pierwsze zamówienie nieopłacone <span class="tag">stan symulowany</span></figcaption></figure>
+  </div>
+</section>
+
+
+<section>
+  <h2>Teksty widoczne dla klienta</h2>
+  <table>
+    <tr><th>Miejsce</th><th>Tekst</th><th></th></tr>
+    <tr><td>Konto</td><td>Subskrypcje</td></tr>
+    <tr><td>Karta produktu</td><td>Rodzaj zakupu · Jednorazowy zakup · Subskrypcja · Darmowa dostawa od {kwota} · {X}% taniej przy każdej dostawie · Dowolnie zarządzaj subskrypcją</td></tr>
+    <tr><td>Wybór częstotliwości</td><td>Jak często dostarczać? · co miesiąc / co 2 miesiące / co 3 miesiące · Wybierz</td></tr>
+    <tr><td>Dodaj do</td><td>Nowa subskrypcja – „Przez koszyk, z osobną płatnością” · Subskrypcja #18 – „Dostawa co 2 miesiące · 2 produkty”</td></tr>
+    <tr><td>Koszyk</td><td>Subskrypcja, dostawa co 2 miesiące</td></tr>
+    <tr><td>Zgoda 1 (obowiązkowa)</td><td>Zapoznałem(-am) się z Regulaminem Subskrypcji i akceptuję jego postanowienia.</td></tr>
+    <tr><td>Zgoda 2 (obowiązkowa)</td><td>Wyrażam zgodę na uruchomienie subskrypcji, automatyczne składanie kolejnych zamówień co {60} dni oraz cykliczne obciążanie mojej karty kwotą wynikającą z każdego zamówienia.</td></tr>
+    <tr><td>Brak zgód</td><td>Zaznacz obie zgody dotyczące subskrypcji</td></tr>
+    <tr><td>Przycisk zamówienia</td><td>Zamów i zapłać – z obowiązkiem zapłaty i uruchamiam subskrypcję</td></tr>
+    <tr><td>Karta podarunkowa</td><td>Zamówienia z subskrypcją nie opłacisz kartą podarunkową. Usuń kartę, aby przejść dalej.</td></tr>
+    <tr><td>Statusy</td><td>Aktywna · Wstrzymana · Oczekuje na płatność · Problem z płatnością · Anulowana</td></tr>
+    <tr><td>Termin zmian</td><td>Zmiany wprowadzone do {data} obejmą najbliższą dostawę. Późniejsze wejdą od kolejnej.</td></tr>
+    <tr><td>Zmiana częstotliwości</td><td>Nowa częstotliwość obowiązuje od kolejnej, jeszcze nieopłaconej dostawy.</td></tr>
+    <tr><td>Pominięcie</td><td><b>Pominąć najbliższą dostawę?</b> Najbliższa dostawa nie zostanie wysłana ani opłacona. Kolejne przyjdą zgodnie z częstotliwością. Tej zmiany nie można cofnąć.</td></tr>
+    <tr><td>Wstrzymanie</td><td><b>Wstrzymać subskrypcję?</b> Kolejne dostawy nie będą wysyłane ani opłacane, dopóki nie wznowisz subskrypcji. · „Dostawy wstrzymane od {data}.” · Wznów dostawy</td></tr>
+    <tr><td>Rezygnacja</td><td><b>Dlaczego rezygnujesz?</b> Mam za dużo produktu · Za drogo · Produkt mi nie odpowiada · Inny powód · „Subskrypcja anulowana {data}. Powód: {powód}”</td></tr>
+    <tr><td>Problem z płatnością</td><td>Nie udało się pobrać płatności za dostawę. Opłać ją, żeby subskrypcja dalej działała. Do tego czasu nie zmienisz subskrypcji. · Ponów płatność</td></tr>
+    <tr><td>Oczekuje na płatność</td><td>Subskrypcję zmienisz po opłaceniu pierwszego zamówienia.</td></tr>
+    <tr><td>Dostawa</td><td>Koszt dostawy sklep przeliczy przy najbliższej płatności.</td></tr>
+    <tr><td>Dodanie produktu</td><td>Wybierz produkt w Sklepie, a na jego stronie: Subskrypcja → Subskrypcja #{nr}.</td></tr>
+    <tr><td>Pusta lista</td><td><b>Nie masz jeszcze subskrypcji.</b> Wybierz „Subskrypcja” na karcie produktu, a będziemy go wysyłać regularnie, taniej przy każdej dostawie.</td></tr>
+    <tr><td>Historia zamówień</td><td>Z subskrypcji #26 · dostawa 4</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>Testowy sklep, iPhone, 14.12.2026. Ekrany oznaczone „z 11.12” pochodzą z wcześniejszej sesji; „stan symulowany” to stany trudne do wywołania na testowym sklepie. Na ekranach „Anulowana” i „Wstrzymana” oraz w nagraniu 2 ramka z informacją ma jeszcze lekko różowe tło. W aplikacji jest już poprawione na szare.</footer>
+<div id="lightbox"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox'), li = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(i => i.onclick = () => { li.src = i.src; lb.style.display = 'flex'; });
+  lb.onclick = () => lb.style.display = 'none';
+</script>
+
+<div id="toast"></div>
+<div id="exportbox"><div class="card"><b>Twoje komentarze</b><textarea readonly></textarea>
+<div class="row"><button class="btn" id="closeExport">Zamknij</button><button class="btn primary" id="copy2">Skopiuj</button></div></div></div>
+<script>
+(function(){
+  const KEY='sfd-subskrypcje-wojtek-v1';
+  let st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} stats(); };
+  const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
+  const items=[]; // {cid,label,section,kind,el}
+
+  function mkArea(cid,label){
+    const t=document.createElement('textarea'); t.className='cm'; t.placeholder='Twój komentarz…';
+    t.value=(st[cid]&&st[cid].c)||''; t.dataset.cid=cid;
+    t.addEventListener('input',()=>{ (st[cid]=st[cid]||{}).c=t.value; save(); });
+    return t;
+  }
+  function mkToggle(cid,label,host,area){
+    const b=document.createElement('button'); b.type='button'; b.className='cbtn';
+    const has=()=>!!(st[cid]&&st[cid].c&&st[cid].c.trim());
+    const upd=()=>{ b.textContent= has()? '✎ Twój komentarz' : '+ Dodaj komentarz'; b.classList.toggle('has',has()); };
+    area.style.display= has()? 'block':'none';
+    b.onclick=()=>{ area.style.display='block'; area.focus(); };
+    area.addEventListener('input',upd); upd();
+    return b;
+  }
+  function sectionOf(el){ const s=el.closest('section'); return s? s.querySelector('h2').textContent.trim() : ''; }
+
+  // general
+  const g=document.querySelector('textarea[data-cid="ogolne"]');
+  g.value=(st.ogolne&&st.ogolne.c)||''; g.addEventListener('input',()=>{ (st.ogolne=st.ogolne||{}).c=g.value; save(); });
+  items.push({cid:'ogolne',label:'Ogólne uwagi',section:'Ogólne'});
+
+  // decisions
+  document.querySelectorAll('li.decision').forEach((li,i)=>{
+    const label=(i+1)+'. '+li.querySelector('h3').textContent.trim();
+    const cid='dec-'+slug(label); items.push({cid,label,section:'Do decyzji',kind:'dec'});
+    const v=document.createElement('div'); v.className='verdict';
+    [['ok','✓ Akceptuję'],['change','✗ Do zmiany']].forEach(([k,t])=>{
+      const b=document.createElement('button'); b.type='button'; b.dataset.v=k; b.textContent=t;
+      if(st[cid]&&st[cid].v===k) b.classList.add('on');
+      b.onclick=()=>{ const cur=(st[cid]=st[cid]||{}); cur.v = cur.v===k? undefined : k;
+        v.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x.dataset.v===cur.v));
+        if(k==='change'&&cur.v){ area.style.display='block'; area.focus(); } save(); };
+      v.appendChild(b);
+    });
+    const area=mkArea(cid,label); area.placeholder='Co zmienić / odpowiedź na pytanie…';
+    li.appendChild(v); li.appendChild(mkToggle(cid,label,li,area)); li.appendChild(area);
+  });
+
+  // figures (videos + screens)
+  document.querySelectorAll('figure').forEach(f=>{
+    const bt=f.querySelector('figcaption b'); const label=bt? bt.textContent.trim() : 'Ekran';
+    const sec=sectionOf(f); const cid='fig-'+slug(sec+'-'+label);
+    items.push({cid,label,section:sec});
+    const area=mkArea(cid,label); f.appendChild(mkToggle(cid,label,f,area)); f.appendChild(area);
+  });
+
+  // copy table rows
+  document.querySelectorAll('table tr').forEach(tr=>{
+    const tds=tr.querySelectorAll('td'); if(tds.length<2) return;
+    const label=tds[0].textContent.trim(); const cid='txt-'+slug(label);
+    items.push({cid,label:label+': '+tds[1].textContent.trim().slice(0,80),section:'Teksty widoczne dla klienta'});
+    const td=document.createElement('td'); td.className='cc'; tr.appendChild(td);
+    const row=document.createElement('tr'); row.className='cmrow'; const c=document.createElement('td'); c.colSpan=3; row.appendChild(c);
+    const area=mkArea(cid,label); c.appendChild(area); tr.after(row);
+    const b=mkToggle(cid,label,td,area); td.appendChild(b);
+    const sync=()=>{ row.style.display= area.style.display==='none'?'none':''; };
+    b.addEventListener('click',sync); sync();
+    tr.style.borderBottom='0';
+  });
+
+  function exportText(){
+    const lines=['Subskrypcje w aplikacji SFD – komentarze ('+new Date().toLocaleString('pl-PL')+')',''];
+    let sec=null;
+    items.forEach(it=>{
+      const s=st[it.cid]||{}; const c=(s.c||'').trim();
+      const verdict= it.kind==='dec' ? (s.v==='ok'?'AKCEPTUJĘ': s.v==='change'?'DO ZMIANY':'bez decyzji') : null;
+      if(!c && !(verdict&&s.v)) { if(it.kind==='dec'){} else return; }
+      if(it.section!==sec){ sec=it.section; lines.push('## '+sec); }
+      lines.push('• '+it.label+(verdict? ' – '+verdict : ''));
+      if(c) c.split('\n').forEach(l=>lines.push('   '+l));
+    });
+    if(lines.length===2) lines.push('(brak komentarzy)');
+    return lines.join('\n');
+  }
+  function stats(){
+    const n=Object.values(st).filter(s=>s&&s.c&&s.c.trim()).length;
+    const d=items.filter(i=>i.kind==='dec'&&st[i.cid]&&st[i.cid].v).length;
+    document.getElementById('nCom').textContent=n; document.getElementById('nDec').textContent=d+'/'+items.filter(i=>i.kind==='dec').length;
+  }
+  function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',2200); }
+  async function copy(){ const t=exportText();
+    try{ await navigator.clipboard.writeText(t); toast('Skopiowane. Wklej Kubie na Slacku.'); }
+    catch(e){ openExport(); toast('Zaznacz tekst i skopiuj (Cmd+C).'); } }
+  const box=document.getElementById('exportbox');
+  function openExport(){ box.querySelector('textarea').value=exportText(); box.style.display='flex'; box.querySelector('textarea').select(); }
+  document.getElementById('copy').onclick=copy; document.getElementById('copy2').onclick=copy;
+  document.getElementById('showExport').onclick=openExport;
+  document.getElementById('closeExport').onclick=()=>box.style.display='none';
+  document.getElementById('download').onclick=()=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([exportText()],{type:'text/plain;charset=utf-8'}));
+    a.download='subskrypcje-komentarze-wojtek.txt'; a.click(); };
+  stats();
+})();
+</script>
+</body>
+</html>
