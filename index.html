@@ -2,7 +2,6 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subskrypcje w aplikacji SFD – do akceptacji</title>
 <style>
@@ -23,6 +22,10 @@
   figcaption b { color:var(--ink); font-weight:600; }
   .videos { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
   video { width:100%; border-radius:12px; border:1px solid var(--line); background:#000; }
+  .changes { background:#eefaf2; border:1px solid #bfe5cc; border-radius:14px; padding:18px 22px; }
+  .changes ul { margin:6px 0 10px; padding-left:20px; }
+  .changes .note { color:var(--muted); font-size:14px; margin:0; }
+  .tag.new { background:#1f9d55; color:#fff; }
   .tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; background:#eef2f7; color:var(--muted); margin-left:6px; vertical-align:middle; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -93,6 +96,20 @@
   <textarea class="cm" data-cid="ogolne" data-label="Ogólne uwagi" placeholder="Ogólne wrażenia, rzeczy których brakuje…"></textarea>
 </div>
 
+<section class="changes">
+  <h2>Zmiany po Twoich uwagach (16.12)</h2>
+  <ul>
+    <li>Częstotliwość wszędzie jak w sklepie: <b>co 30 / 60 / 90 dni</b> (wybór, lista, szczegóły, koszyk).</li>
+    <li>Liczba produktów liczy <b>pozycje</b>: 2 × kreatyna + 1 × kolagen = 2 produkty.</li>
+    <li><b>Dodaj do</b>: przy każdej subskrypcji są miniatury jej produktów.</li>
+    <li><b>Kody rabatowe</b>: w koszyku z subskrypcją zamiast „Dodaj kupon” jest „Kupony nie działają z subskrypcją”.</li>
+    <li><b>Zaznacz wszystkie</b> nad zgodami w podsumowaniu (zaznacza też zgodę marketingową).</li>
+    <li>Koszyk z subskrypcją i zwykłymi produktami: płatność tylko kartą – tak już było.</li>
+    <li>„Problem z płatnością” widać też na liście subskrypcji (status przy subskrypcji), nie tylko w szczegółach.</li>
+  </ul>
+  <p class="note">Nowe ekrany mają etykietę <span class="tag new">nowe 16.12</span>. Nagrania i ekrany oznaczone „sprzed 16.12” mają jeszcze stare opisy (np. „co miesiąc”, liczba sztuk zamiast pozycji).</p>
+</section>
+
 <section>
   <h2>Nagrania</h2>
   <p class="lead">Pełne ścieżki klienta, przyspieszone (pominięte momenty czekania). Testowe konto, testowa karta.</p>
@@ -111,19 +128,19 @@
   <div class="grid">
     <figure><img src="ekrany/01-kafelek.jpg?v=2"><figcaption><b>Kafelek w Sklepie</b> – etykieta „Subskrypcja −10%”</figcaption></figure>
     <figure><img src="ekrany/02-produkt.jpg"><figcaption><b>Karta produktu</b> – góra strony bez zmian</figcaption></figure>
-    <figure><img src="ekrany/03-produkt-subskrypcja.jpg"><figcaption><b>Rodzaj zakupu</b> – subskrypcja: cena i korzyści</figcaption></figure>
-    <figure><img src="ekrany/04-produkt-dodaj-do.jpg"><figcaption><b>Dodaj do</b> – nowa subskrypcja albo dołożenie do istniejącej</figcaption></figure>
-    <figure><img src="ekrany/05-czestotliwosc.jpg"><figcaption><b>Częstotliwość</b> – co 1, 2 lub 3 miesiące</figcaption></figure>
+    <figure><img src="ekrany/03-produkt-subskrypcja.jpg?v=3"><figcaption><b>Rodzaj zakupu</b> – subskrypcja: cena i korzyści <span class="tag new">nowe 16.12</span></figcaption></figure>
+    <figure><img src="ekrany/04-produkt-dodaj-do.jpg?v=3"><figcaption><b>Dodaj do</b> – nowa subskrypcja albo dołożenie do istniejącej, z miniaturami produktów <span class="tag new">nowe 16.12</span></figcaption></figure>
+    <figure><img src="ekrany/05-czestotliwosc.jpg?v=3"><figcaption><b>Częstotliwość</b> – co 30, 60 lub 90 dni <span class="tag new">nowe 16.12</span></figcaption></figure>
   </div>
 </section>
 
 <section>
   <h2>Koszyk i zamówienie</h2>
   <div class="grid">
-    <figure><img src="ekrany/16-koszyk.jpg"><figcaption><b>Koszyk</b> – produkt oznaczony jako subskrypcja</figcaption></figure>
+    <figure><img src="ekrany/16-koszyk.jpg?v=3"><figcaption><b>Koszyk</b> – produkt oznaczony jako subskrypcja, kupony wyłączone <span class="tag new">nowe 16.12</span></figcaption></figure>
     <figure><img src="ekrany/19-platnosc-tylko-karta.jpg"><figcaption><b>Płatność</b> – tylko karta (potrzebna do kolejnych obciążeń)</figcaption></figure>
-    <figure><img src="ekrany/17-zgody-blad.jpg"><figcaption><b>Podsumowanie bez zgód</b> – komunikat „Zaznacz obie zgody…”</figcaption></figure>
-    <figure><img src="ekrany/18-zgody-zaznaczone.jpg"><figcaption><b>Zgody zaznaczone</b> – przycisk „Zamów i zapłać z obowiązkiem zapłaty i uruchamiam subskrypcję”</figcaption></figure>
+    <figure><img src="ekrany/17-zgody-blad.jpg?v=3"><figcaption><b>Podsumowanie bez zgód</b> – komunikat „Zaznacz obie zgody…” i „Zaznacz wszystkie” <span class="tag new">nowe 16.12</span></figcaption></figure>
+    <figure><img src="ekrany/18-zgody-zaznaczone.jpg?v=3"><figcaption><b>Zgody zaznaczone</b> <span class="tag new">nowe 16.12</span> – po „Zaznacz wszystkie”; przycisk „Zamów i zapłać z obowiązkiem zapłaty i uruchamiam subskrypcję”</figcaption></figure>
     <figure><img src="ekrany/23-zamowienie-z-etykieta.jpg"><figcaption><b>Zamówienie z subskrypcji</b> – w historii zamówień widać, z której subskrypcji i która to dostawa <span class="tag">z 11.12</span></figcaption></figure>
   </div>
 </section>
@@ -131,19 +148,19 @@
 <section>
   <h2>Konto → Subskrypcje</h2>
   <div class="grid">
-    <figure><img src="ekrany/06-lista.jpg"><figcaption><b>Lista subskrypcji</b></figcaption></figure>
-    <figure><img src="ekrany/07-szczegoly-gora.jpg"><figcaption><b>Szczegóły</b> – status, częstotliwość, najbliższa płatność, termin zmian</figcaption></figure>
+    <figure><img src="ekrany/06-lista.jpg?v=3"><figcaption><b>Lista subskrypcji</b> – „1 produkt” = jedna pozycja (tu 2 szt.) <span class="tag new">nowe 16.12</span></figcaption></figure>
+    <figure><img src="ekrany/07-szczegoly-gora.jpg?v=3"><figcaption><b>Szczegóły</b> – status, częstotliwość, najbliższa płatność, termin zmian <span class="tag new">nowe 16.12</span></figcaption></figure>
     <figure><img src="ekrany/08-szczegoly-dol.jpg"><figcaption><b>Produkty i podsumowanie</b></figcaption></figure>
     <figure><img src="ekrany/09-szczegoly-koniec.jpg"><figcaption><b>Dane odbiorcy, dostawa, płatność, historia</b> (dane zasłonięte)</figcaption></figure>
-    <figure><img src="ekrany/10-menu.jpg"><figcaption><b>Menu „…”</b></figcaption></figure>
+    <figure><img src="ekrany/10-menu.jpg"><figcaption><b>Menu „…”</b> <span class="tag">sprzed 16.12 – stary opis częstotliwości</span></figcaption></figure>
     <figure><img src="ekrany/11-pomin.jpg"><figcaption><b>Pominięcie dostawy</b></figcaption></figure>
     <figure><img src="ekrany/12-wstrzymaj.jpg"><figcaption><b>Wstrzymanie</b></figcaption></figure>
-    <figure><img src="ekrany/20-wstrzymana.jpg?v=2"><figcaption><b>Wstrzymana</b> – przycisk „Wznów dostawy”</figcaption></figure>
+    <figure><img src="ekrany/20-wstrzymana.jpg?v=2"><figcaption><b>Wstrzymana</b> – przycisk „Wznów dostawy” <span class="tag">sprzed 16.12 – stary opis częstotliwości</span></figcaption></figure>
     <figure><img src="ekrany/13-anuluj-powody.jpg"><figcaption><b>Rezygnacja</b> – wybór powodu</figcaption></figure>
-    <figure><img src="ekrany/15-anulowana.jpg?v=2"><figcaption><b>Anulowana</b> – data i powód</figcaption></figure>
+    <figure><img src="ekrany/15-anulowana.jpg?v=2"><figcaption><b>Anulowana</b> – data i powód <span class="tag">sprzed 16.12 – stary opis częstotliwości</span></figcaption></figure>
     <figure><img src="ekrany/14-dostawa.jpg?v=2"><figcaption><b>Zmiana dostawy</b></figcaption></figure>
-    <figure><img src="ekrany/21-problem-z-platnoscia.jpg"><figcaption><b>Problem z płatnością</b> – „Ponów płatność” <span class="tag">stan symulowany</span></figcaption></figure>
-    <figure><img src="ekrany/22-oczekuje-na-platnosc.jpg"><figcaption><b>Oczekuje na płatność</b> – pierwsze zamówienie nieopłacone <span class="tag">stan symulowany</span></figcaption></figure>
+    <figure><img src="ekrany/21-problem-z-platnoscia.jpg"><figcaption><b>Problem z płatnością</b> – „Ponów płatność” <span class="tag">stan symulowany</span> <span class="tag">sprzed 16.12 – stary opis częstotliwości</span></figcaption></figure>
+    <figure><img src="ekrany/22-oczekuje-na-platnosc.jpg"><figcaption><b>Oczekuje na płatność</b> – pierwsze zamówienie nieopłacone <span class="tag">stan symulowany</span> <span class="tag">sprzed 16.12 – stary opis częstotliwości</span></figcaption></figure>
   </div>
 </section>
 
@@ -154,9 +171,11 @@
     <tr><th>Miejsce</th><th>Tekst</th><th></th></tr>
     <tr><td>Konto</td><td>Subskrypcje</td></tr>
     <tr><td>Karta produktu</td><td>Rodzaj zakupu · Jednorazowy zakup · Subskrypcja · Darmowa dostawa od {kwota} · {X}% taniej przy każdej dostawie · Dowolnie zarządzaj subskrypcją</td></tr>
-    <tr><td>Wybór częstotliwości</td><td>Jak często dostarczać? · co miesiąc / co 2 miesiące / co 3 miesiące · Wybierz</td></tr>
-    <tr><td>Dodaj do</td><td>Nowa subskrypcja – „Przez koszyk, z osobną płatnością” · Subskrypcja #18 – „Dostawa co 2 miesiące · 2 produkty”</td></tr>
-    <tr><td>Koszyk</td><td>Subskrypcja, dostawa co 2 miesiące</td></tr>
+    <tr><td>Wybór częstotliwości</td><td>Jak często dostarczać? · co 30 dni / co 60 dni / co 90 dni · Wybierz · pole „Dostawa: co 30 dni”</td></tr>
+    <tr><td>Dodaj do</td><td>Nowa subskrypcja – „Przez koszyk, z osobną płatnością” · Subskrypcja #18 – „Dostawa co 60 dni · 1 produkt” + miniatury produktów</td></tr>
+    <tr><td>Koszyk</td><td>Subskrypcja, dostawa co 60 dni</td></tr>
+    <tr><td>Kupony w koszyku</td><td>Kupony nie działają z subskrypcją</td></tr>
+    <tr><td>Zaznacz wszystkie</td><td>Zaznacz wszystkie</td></tr>
     <tr><td>Zgoda 1 (obowiązkowa)</td><td>Zapoznałem(-am) się z Regulaminem Subskrypcji i akceptuję jego postanowienia.</td></tr>
     <tr><td>Zgoda 2 (obowiązkowa)</td><td>Wyrażam zgodę na uruchomienie subskrypcji, automatyczne składanie kolejnych zamówień co {60} dni oraz cykliczne obciążanie mojej karty kwotą wynikającą z każdego zamówienia.</td></tr>
     <tr><td>Brak zgód</td><td>Zaznacz obie zgody dotyczące subskrypcji</td></tr>
@@ -198,18 +217,16 @@
     </li>
     <li class="decision">
       <h3>Liczba produktów w nagłówku</h3>
-      <p>Nagłówek subskrypcji liczy sztuki („3 produkty”), a sekcja „Produkty” liczy pozycje (2). Przykład: 2 × kreatyna + 1 × kolagen.</p>
-      <p class="ask">Zostawiamy sztuki, czy liczymy pozycje (albo piszemy „3 szt.”)?</p>
+      <p><b>Zmienione 16.12:</b> nagłówek liczy pozycje, tak jak sekcja „Produkty”. 2 × kreatyna + 1 × kolagen = 2 produkty.</p>
     </li>
     <li class="decision">
       <h3>Zasady, które ustawia sklep</h3>
-      <p>Częstotliwości: co 30, 60 lub 90 dni (w aplikacji „co miesiąc / co 2 / co 3 miesiące”). Do 10 sztuk produktu. Płatność wyłącznie kartą, bez kart podarunkowych. Pominięcia dostawy nie da się cofnąć.</p>
-      <p class="ask">Czy to się zgadza z planem?</p>
+      <p><b>Zmienione 16.12:</b> w aplikacji „co 30 / 60 / 90 dni”, jak w sklepie. Do 10 sztuk produktu. Płatność wyłącznie kartą, bez kart podarunkowych i bez kodów rabatowych. Pominięcia dostawy nie da się cofnąć.</p>
     </li>
   </ol>
 </section>
 </main>
-<footer>Testowy sklep, iPhone, 14.12.2026. Ekrany oznaczone „z 11.12” pochodzą z wcześniejszej sesji; „stan symulowany” to stany trudne do wywołania na testowym sklepie. W nagraniach część ekranów wygląda jeszcze po staremu (różowawe tło ramek z informacją, ciemnoniebieska etykieta na kafelku, węższa lista dostaw). Zrzuty ekranów są aktualne.</footer>
+<footer>Testowy sklep, iPhone, 14.12.2026 (ekrany „nowe 16.12” z 16.12.2026). Ekrany oznaczone „z 11.12” pochodzą z wcześniejszej sesji; „stan symulowany” to stany trudne do wywołania na testowym sklepie. W nagraniach część ekranów wygląda jeszcze po staremu (np. „co miesiąc” zamiast „co 30 dni”, różowawe tło ramek z informacją, ciemnoniebieska etykieta na kafelku, węższa lista dostaw). Zrzuty ekranów są aktualne.</footer>
 <div id="lightbox"><img alt=""></div>
 <script>
   const lb = document.getElementById('lightbox'), li = lb.querySelector('img');
